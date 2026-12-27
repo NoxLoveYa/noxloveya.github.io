@@ -1,25 +1,115 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" data-page="room">
   <head>
-    <link rel="stylesheet" href="styles/style.css" />
-    <script src="scripts/main.js"></script>
-    <title>Nox Safe Place</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#161211">
+    <title>Nox — Developer in France</title>
+    <meta name="description" content="Explore Nox’s room and the projects built at this desk, from graphics software to native developer tools.">
+    <link rel="icon" href="./assets/heart.svg">
+    <link rel="preload" href="./vendor/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles/style.css">
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.min.js" } }
+    </script>
+    <script type="module" src="./scripts/main.js"></script>
   </head>
   <body>
-    <div class="pages">
-      <div class="item item-1">
-        <a class="lol" href="https://github.com/NoxLoveYa">Github</a>
-        <a class="lol" href="https://steamcommunity.com/id/Grougnati/">Steam</a>
-        <a
-          class="lol"
-          href="https://www.youtube.com/channel/UCrj_Xwcntj24MmhYl0E93JA/videos"
-          >Youtube</a
-        >
-        <button class="lol" onclick="copyDiscord()">Discord</button>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </symbol>
+      <symbol id="monitor" viewBox="0 0 24 24">
+        <rect x="2" y="3.5" width="20" height="13.5" rx="2.3"/><path d="M12 17v4m-5 0h10"/>
+      </symbol>
+      <symbol id="drag" viewBox="0 0 24 24">
+        <path d="M5 8C2.5 9.1 1 10.6 1 12.5c0 3.2 4.9 5.5 11 5.5s11-2.3 11-5.5C23 9.4 18.1 7 12 7H9m3-3L9 7l3 3"/>
+      </symbol>
+      <symbol id="wheel" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+      <symbol id="home" viewBox="0 0 24 24">
+        <path d="M4.6 9a8 8 0 1 1 .3 6.7M4 4v5.5h5.5"/>
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    </svg>
+
+    <main>
+      <header>
+        <div class="local">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path id="hour" d="M12 12V7"/><path id="minute" d="M12 12V5"/>
+          </svg>
+          France <time></time>
+        </div>
+        <a id="back" class="link" href="#room" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Room</span></a>
+        <nav aria-label="Portfolio">
+          <a class="link" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>Projects</a>
+          <a class="link" href="#about">About</a>
+          <a class="link" href="https://github.com/NoxLoveYa">GitHub<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+        </nav>
+      </header>
+
+      <div id="viewer" role="group" aria-label="Nox’s room">
+        <div id="frame">
+          <img id="poster" alt="A cutaway of Nox’s room, with a pair of monitors and an RGB keyboard under wooden shelves, a green bed and a second desk." src="./assets/room.webp" fetchpriority="high">
+          <span id="status" role="status"></span>
+        </div>
+        <canvas id="scene" hidden tabindex="0" aria-label="Explore the room" aria-describedby="instructions"></canvas>
+        <span class="sr" id="instructions">Use the arrow keys to rotate, plus and minus to zoom, and Home to recenter. Tab to visit objects or browse all projects in Projects.</span>
+        <div id="points"></div>
+        <span id="tooltip" aria-hidden="true" hidden></span>
       </div>
-      <footer>
-        <div>© 2002 <a class="contact" href="projects.html">NoxLoveYa</a></div>
+
+      <section id="intro">
+        <h1>Nox<img src="./assets/heart.svg" alt="" width="44" height="36"></h1>
+        <p>Developer at Rivrs Studio.<br>Code, graphics &amp; native tools.</p>
+        <a id="desk" class="action" href="#desk"><svg aria-hidden="true"><use href="#monitor"/></svg>Explore desk</a>
+        <a id="browse" class="action" href="#projects" hidden><svg aria-hidden="true"><use href="#grid"/></svg>Browse projects</a>
+      </section>
+
+      <div id="panel" hidden>
+        <section id="index" hidden>
+          <h2 tabindex="-1">Projects</h2>
+          <ol></ol>
+        </section>
+        <section id="about" hidden>
+          <h2 tabindex="-1">About Nox</h2>
+          <p></p>
+          <a class="action" href="https://github.com/NoxLoveYa">NoxLoveYa on GitHub<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+        </section>
+        <article id="project" hidden>
+          <div class="category"></div>
+          <h2 tabindex="-1"></h2>
+          <p class="summary"></p>
+          <p class="detail"></p>
+          <div class="links">
+            <a id="repo" class="action">Repository<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+            <a id="demo" class="link">Live demo<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <a id="next" class="link"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+      </div>
+
+      <footer hidden>
+        <div class="hints">
+          <span><svg aria-hidden="true"><use href="#drag"/></svg>Drag to rotate</span>
+          <span><svg aria-hidden="true"><use href="#wheel"/></svg><span id="zoom-hint">Scroll to zoom</span></span>
+          <span><i></i><span id="click-hint">Click an object for a project</span></span>
+        </div>
+        <div class="tools" role="group" aria-label="Camera">
+          <button type="button" data-control="out" title="Zoom out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+          <button type="button" data-control="in" title="Zoom in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+          <button type="button" data-control="reset" title="Reset view" aria-label="Reset view"><svg aria-hidden="true"><use href="#home"/></svg></button>
+        </div>
       </footer>
-    </div>
+      <noscript>
+        <style>nav a[href^="#"], #desk, .local { display:none } header { justify-content: flex-end }</style>
+        <a class="action" href="https://github.com/NoxLoveYa?tab=repositories">Browse GitHub projects</a>
+      </noscript>
+    </main>
   </body>
 </html>
