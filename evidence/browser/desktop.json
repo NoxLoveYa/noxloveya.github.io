@@ -1,0 +1,86 @@
+{
+  "chromium": "159.0.8154.6",
+  "axe": {
+    "room": [],
+    "desk": [],
+    "text": [],
+    "about": [],
+    "gpu": []
+  },
+  "hotspots": [
+    "desk",
+    "keys",
+    "pc",
+    "fluid-fabric",
+    "about",
+    "machine-queue",
+    "lampkey"
+  ],
+  "screens": [
+    [
+      60,
+      185,
+      675,
+      532
+    ],
+    [
+      764,
+      185,
+      1382,
+      534
+    ]
+  ],
+  "blackFractions": [
+    0.737,
+    0.708
+  ],
+  "wallRGB": {
+    "lampkey": [
+      28.0,
+      40.0,
+      46.1
+    ],
+    "minecraft-weapons": [
+      33.2,
+      42.5,
+      31.0
+    ]
+  },
+  "deskRGB": {
+    "lampkey": [
+      30.2,
+      22.0,
+      32.4
+    ],
+    "minecraft-weapons": [
+      37.8,
+      24.0,
+      22.4
+    ]
+  },
+  "projects": {
+    "lampkey": "https://github.com/NoxLoveYa/lampkey",
+    "minecraft-weapons": "https://github.com/NoxLoveYa/Minecraft-Weapons",
+    "esp32-procon-bridge": "https://github.com/NoxLoveYa/esp32-procon-bridge",
+    "fihspot": "https://github.com/NoxLoveYa/FihSpot",
+    "fluid-fabric": "https://github.com/NoxLoveYa/fluid-fabric",
+    "machine-queue": "https://github.com/NoxLoveYa/machine-queue"
+  },
+  "activated": [
+    "mailto:ewan.rondeau@gmail.com",
+    "mailto:ewan.rondeau@gmail.com",
+    "https://github.com/NoxLoveYa",
+    "https://github.com/NoxLoveYa/lampkey",
+    "https://noxloveya.github.io/lampkey/",
+    "https://github.com/NoxLoveYa/Minecraft-Weapons",
+    "https://github.com/NoxLoveYa/esp32-procon-bridge",
+    "https://github.com/NoxLoveYa/FihSpot",
+    "https://github.com/NoxLoveYa/fluid-fabric",
+    "https://noxloveya.github.io/fluid-fabric/",
+    "https://github.com/NoxLoveYa/machine-queue",
+    "mailto:ewan.rondeau@gmail.com"
+  ],
+  "keyboard": "Escape to room, Enter at desk, Tab to first project, Enter to select",
+  "navigation": "hotspot, six rows, Next, arrows, text, About, Escape, PC, GPU drag/zoom/reset, Escape",
+  "errors": []
+}

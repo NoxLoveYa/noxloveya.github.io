@@ -1,0 +1,18 @@
+{
+  "chromium": "159.0.8154.6",
+  "directText": {
+    "firstContentfulPaintMs": 84,
+    "observedReadyMs": 104,
+    "resourceBytes": 283962,
+    "roomBytes": 0
+  },
+  "lateModel": "kept Procon Bridge and source link focus",
+  "modelError": "direct Lampkey route retained in text mode",
+  "axe": {
+    "fallback": []
+  },
+  "noWebGL": "poster, contact, list, Fluid Fabric demo link and legacy redirect",
+  "noPoster": "320px: text and Browse projects remain separate and usable",
+  "noJS": "GitHub repository list and email visible",
+  "errors": []
+}

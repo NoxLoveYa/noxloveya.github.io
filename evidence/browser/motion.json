@@ -1,0 +1,56 @@
+{
+  "chromium": "159.0.8154.6",
+  "room": {
+    "firstContentfulPaintMs": 128,
+    "observedReadyMs": 2452,
+    "resourceBytes": 16328542,
+    "roomBytes": 15115336
+  },
+  "sitMs": 1393,
+  "mouseFrames": 16,
+  "medianMouseIntervalMs": 43.5,
+  "idleDraws400ms": 0,
+  "mouseDelta": [
+    156,
+    96,
+    491,
+    276
+  ],
+  "fullRedraw": "matches pointer crop",
+  "axe": {
+    "peripherals": []
+  },
+  "left": [
+    162,
+    72,
+    196,
+    99
+  ],
+  "right": [
+    183,
+    69,
+    227,
+    97
+  ],
+  "a": [
+    61,
+    76,
+    87,
+    94
+  ],
+  "l": [
+    198,
+    70,
+    236,
+    107
+  ],
+  "Space": [
+    93,
+    106,
+    225,
+    130
+  ],
+  "blur": "all five released",
+  "lostContext": "recovered to project list",
+  "errors": []
+}

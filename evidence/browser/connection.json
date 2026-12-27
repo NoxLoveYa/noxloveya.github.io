@@ -1,0 +1,31 @@
+{
+  "chromium": "159.0.8154.6",
+  "network": {
+    "offline": false,
+    "latency": 80,
+    "downloadThroughput": 1250000,
+    "uploadThroughput": 250000
+  },
+  "headerGapPx": {
+    "320": 30.9,
+    "366": 14.7,
+    "375": 21.3,
+    "390": 32.5,
+    "412": 27.9,
+    "471": 30.5
+  },
+  "whileLoading": {
+    "firstContentfulPaintMs": 380,
+    "observedReadyMs": 2151,
+    "resourceBytes": 1213206,
+    "roomBytes": 0
+  },
+  "deskReady": {
+    "firstContentfulPaintMs": 380,
+    "observedReadyMs": 14878,
+    "resourceBytes": 16328542,
+    "roomBytes": 15115336
+  },
+  "focus": "FihSpot heading, Tab to Source code; inactive list absent from accessibility tree",
+  "errors": []
+}

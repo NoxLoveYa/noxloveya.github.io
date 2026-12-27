@@ -82,26 +82,6 @@ svg.small { width: 15px; height: 15px; stroke-width: 2.2 }
   pointer-events: none;
 }
 #poster { width: 100%; height: 100%; object-fit: contain; display: block }
-#frame .point { transform: translate(-50%, -50%) }
-:root:not([data-page="room"]) #frame .point, #poster[hidden] ~ .point { display: none }
-#frame .point:is(:hover, :focus-visible)::after {
-  content: attr(aria-label);
-  color: var(--paper);
-  background: #211916f5;
-  box-shadow: none;
-  width: max-content;
-  height: fit-content;
-  margin: 0;
-  inset: auto auto 100% 50%;
-  transform: translateX(-50%);
-  border-radius: 8px;
-  font-size: .925rem;
-  padding: 7px 13px;
-  white-space: nowrap;
-}
-@container (width < 760px) {
-  #frame :is([href="#opencode-gui"], [href="#cycles-deflicker"]) { display: none }
-}
 #status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: .95rem }
 #poster:not([hidden]) + #status { top: 96% }
 #scene { cursor: grab; outline-color: var(--peach) }
@@ -160,12 +140,28 @@ header, footer {
   z-index: 3;
 }
 header { top: var(--top) }
-header a, footer button { pointer-events: auto }
+header a, footer button, footer a { pointer-events: auto }
 .local, nav, .hints, .hints > span, .tools { display: flex; align-items: center }
 .local { gap: 10px; font-size: .94rem }
 .local time { color: var(--muted); font-variant-numeric: tabular-nums }
 .local svg { color: var(--peach); width: 20px; height: 20px }
 nav { gap: clamp(24px, 3vw, 54px) }
+.contact { color: var(--peach) }
+.contact:hover, .commission:hover { color: white; text-decoration: underline; text-underline-offset: .28em }
+.launch { display: flex; align-items: center; gap: clamp(14px, 1.65vw, 32px) }
+.commission { font-size: .94rem; color: var(--muted); margin-top: .9rem }
+.commission svg { width: 17px }
+#about h3 { margin: 1.6em 0 0; font-size: 1rem }
+#inspect { display: flex; margin-top: 12px }
+#angles { display: flex; gap: .45rem; margin-bottom: 1.5rem; flex-wrap: wrap }
+#angles button {
+  min-height: 44px;
+  padding-inline: .68rem;
+  border: 1px solid #ffdbc555;
+  border-radius: .6rem;
+  font-size: .94rem;
+}
+#angles button:is(:hover, :focus-visible) { color: var(--peach); border-color: currentColor }
 #back svg { transform: rotate(180deg) }
 :root:not([data-page="room"]) .local { display: none }
 footer { bottom: var(--bottom); color: var(--muted) }
@@ -191,13 +187,15 @@ footer { bottom: var(--bottom); color: var(--muted) }
   transform: translateY(-50%);
 }
 noscript { top: auto; bottom: var(--bottom) }
+#intro :is(h1, p) { transition: opacity .24s }
+#viewer.returning ~ #intro :is(h1, p) { opacity: 0 }
 h1, h2 { font-family: Anybody, sans-serif }
 h1 {
   display: flex;
   align-items: start;
   margin-left: -.064em;
   font-weight: 780;
-  font-size: clamp(88px, min(10.3vw, 19vh), 220px);
+  font-size: clamp(64px, min(9.2vw, 19vh), 210px);
   letter-spacing: -.061em;
   line-height: .96;
 }
@@ -220,12 +218,8 @@ h1 img { height: auto; width: .295em; margin: .005em 0 0 .11em }
 @keyframes show { from { opacity: 0; transform: translateY(8px) } }
 h2 { font-size: clamp(2.1rem, 3.35vw, 4.5rem); line-height: 1.06; letter-spacing: -.042em; font-weight: 675; overflow-wrap: anywhere }
 #panel p { color: var(--muted); font-size: clamp(1rem, 1.14vw, 1.25rem); line-height: 1.55; margin: 1em 0; text-wrap: pretty; white-space: pre-line }
-#panel .summary, #about p { color: var(--paper); font-size: clamp(1.13rem, 1.38vw, 1.55rem); letter-spacing: -.02em }
-.category { color: var(--peach); font-size: .95rem; margin-bottom: 12px }
-.links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding-top: 12px }
-#next { color: var(--muted); margin: 1.5em 0 0; font-size: .94rem }
-#next:hover { color: var(--peach) }
-#next svg { width: 16px }
+#about p:first-of-type { color: var(--paper); font-size: clamp(1.13rem, 1.38vw, 1.55rem); letter-spacing: -.02em }
+#about h3 + p { margin-block: .4em }
 #pad-credit {
   display: block;
   margin-top: 1.5rem;
@@ -241,40 +235,22 @@ h2 { font-size: clamp(2.1rem, 3.35vw, 4.5rem); line-height: 1.06; letter-spacing
   text-underline-offset: .2em;
 }
 #pad-credit a:hover, #pad-credit a:focus-visible { color: var(--peach) }
-#project:has(#pad-credit) .links { display: inline-flex; vertical-align: middle; padding: 0 1.25rem 0 0 }
-#project:has(#pad-credit) #next { vertical-align: middle; margin-top: 0 }
-ol { list-style: none; padding: 0; margin: 1rem 0 0 }
-li a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  min-height: 48px;
-  padding-block: clamp(7px, 1.15vh, 20px);
-  border-bottom: 1px solid #ffe3c925;
-}
-li strong { font-weight: 590; font-size: clamp(1.04rem, 1.28vw, 1.38rem); letter-spacing: -.02em }
-li span { grid-row: 2; font-size: .87rem; color: var(--muted) }
-li svg { grid-area: 1 / 2 / 3; transition: transform .18s }
-li a:hover { color: var(--peach) }
-li a:hover svg { transform: translateX(4px) }
-:is([data-page="project"], [data-page="projects"], [data-page="about"]) .hints { display: none }
-:is([data-page="project"], [data-page="desk"]) #viewer::after, #viewer.zoomed::after {
+:is([data-page="hardware"], [data-page="desk"]) #viewer::after, #viewer.zoomed::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(180deg, #130d0af5, #130d0ab5 7%, transparent 20%, transparent 79%, #110e0ce0);
 }
-[data-page="project"] #viewer::after, #viewer.zoomed::after {
+[data-page="hardware"] #viewer::after, #viewer.zoomed::after {
   background:
     linear-gradient(90deg, #151212 0%, #151212f7 calc(var(--side) - 48px), transparent calc(var(--side) + 20vw)),
-    linear-gradient(#130d0af5, transparent 22%, transparent 78%, #130d0acc);
+    linear-gradient(#130d0af5, #130d0ace 7%, transparent 22%, transparent 78%, #130d0acc);
 }
 #points, #tooltip { z-index: 1 }
-[data-page="desk"] #frame { left: 50%; top: 50%; width: min(100vw, 170dvh) }
-[data-page="project"] #frame { left: calc(50% + var(--side) / 2); top: 52%; width: min(100vw - var(--side), 110dvh) }
-:is([data-page="projects"], [data-page="about"]) #frame { left: calc(50% + var(--side) / 2); width: min(100vw - var(--side), 94dvh) }
-:root:not([data-live]) #frame { max-width: 100dvh; container-type: inline-size }
+[data-page="hardware"] #frame { left: calc(50% + var(--side) / 2); top: 52%; width: min(100vw - var(--side), 110dvh) }
+[data-page="about"] #frame { left: calc(50% + var(--side) / 2); width: min(100vw - var(--side), 94dvh) }
+:root:not([data-live]) #frame { max-width: 100dvh }
 [data-static]:has(#poster[hidden]) #panel {
   margin: auto;
   inset-inline: 0;
@@ -288,10 +264,18 @@ li a:hover svg { transform: translateX(4px) }
   transform: translateY(-50%);
 }
 [data-static]:has(#poster[hidden]) #intro h1 { justify-content: center }
+[data-static]:has(#poster[hidden]) .launch { justify-content: center; margin-block: .85rem }
+[data-static]:has(#poster[hidden]) #browse.action { position: static }
 
 @media (min-width: 601px) and (max-width: 1050px) {
   #intro { left: var(--left) }
+  .launch { gap: 10px; font-size: .91rem }
+  .launch .action { padding-inline: 15px }
   #frame { width: min(62vw, 98dvh); left: 68% }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  #intro #browse.link, .hints > span:nth-child(2) { display: none }
+  #intro p { font-size: min(2.4vw, 1rem) }
 }
 @media (pointer: coarse) {
   .point::before { width: 24px; height: 24px }
@@ -307,9 +291,14 @@ li a:hover svg { transform: translateX(4px) }
   #intro { top: max(calc(var(--top) + 60px), 12dvh); transform: none; text-align: center; inset-inline: var(--left) var(--right); pointer-events: none }
   #intro h1 { justify-content: center; font-size: clamp(56px, min(20vw, 11dvh), 105px) }
   #intro p { font-size: clamp(.95rem, 2dvh, 1.25rem); margin: .28em auto 0; line-height: 1.36 }
-  #intro .action { position: fixed; bottom: var(--bottom); left: var(--left); pointer-events: auto; font-size: .95rem; padding-inline: 18px }
-  #intro #browse { inset-inline: 0; width: max-content; margin-inline: auto; bottom: max(8dvh, var(--bottom)) }
-  [data-static]:has(#poster[hidden]) #intro #browse { position: static; margin-top: 24px }
+  #intro a { pointer-events: auto }
+  #intro .action { position: fixed; bottom: var(--bottom); left: var(--left); font-size: .95rem; padding-inline: 18px }
+  #intro #browse.action { inset-inline: 0; width: max-content; margin-inline: auto; bottom: max(8dvh, var(--bottom)) }
+  #intro #browse.link { display: none }
+  .commission { margin-top: 0; font-size: .89rem; color: var(--peach) }
+  .commission svg, .contact span { display: none }
+  nav .contact svg { width: 20px; height: 20px }
+  #frame { margin-top: 2dvh }
   #viewer { background: radial-gradient(ellipse 78% 39% at 54% 56%, #623524 0%, #39221b 60%, transparent 100%), #151212 }
   #frame { top: 55.5%; left: 50%; width: min(99vw, 59dvh) }
   #viewer.zoomed::after { background: linear-gradient(#151212 0%, #151212c9 12%, transparent 32%, transparent 70%, #151212 90%) }
@@ -318,8 +307,6 @@ li a:hover svg { transform: translateX(4px) }
   .hints { position: absolute; bottom: 64px; width: 100%; justify-content: center; gap: 20px; font-size: .83rem }
   .hints > span:nth-child(2) { display: none }
   .hints > span { gap: 6px }
-  [data-page="desk"] .hints { position: static; flex-direction: column; width: auto; gap: 2px; align-items: start }
-  [data-page="desk"] #frame { width: min(122vw, 110dvh) }
   #panel {
     inset: auto 0 0;
     width: 100%;
@@ -328,48 +315,51 @@ li a:hover svg { transform: translateX(4px) }
     background: #151212;
   }
   #panel h2 { font-size: 2rem }
-  #panel .summary, #panel p { margin-block: .68em }
-  #next { margin-top: .65em }
+  #panel p { margin-block: .68em }
+  [data-page="about"] { --sheet: min(64dvh, 580px) }
+  :root[data-page="about"] #frame { max-width: 33dvh }
   #pad-credit { margin-top: 1rem; padding-top: .625rem }
-  .category { margin-bottom: 6px }
-  .links { padding-top: 4px }
-  [data-page="project"] #panel { height: var(--sheet) }
-  [data-page="project"] #frame, [data-page="about"] #frame { top: calc((100% - var(--sheet)) / 2 + 28px); left: 50%; width: min(99vw, 49dvh) }
-  [data-page="project"] #viewer::after {
+  [data-page="hardware"] #panel { height: var(--sheet) }
+  [data-page="hardware"] #frame, [data-page="about"] #frame { top: calc((100% - var(--sheet)) / 2 + 28px); left: 50%; width: min(99vw, 49dvh); margin: 0 }
+  [data-page="hardware"] #viewer::after {
     background: linear-gradient(#151212, #151212c9 46px, transparent 112px, transparent calc(100% - var(--sheet) - 50px), #151212 calc(100% - var(--sheet)));
   }
-  :is([data-page="about"], [data-page="projects"], [data-page="project"]) footer { display: none }
+  :is([data-page="about"], [data-page="hardware"]) footer { display: none }
   [data-page="about"] #panel { height: var(--sheet); background: linear-gradient(transparent, var(--ink) 32px) }
-  [data-page="projects"] #panel { top: calc(var(--top) + 54px); max-height: none }
-  [data-page="projects"] #viewer { visibility: hidden }
-  [data-page="projects"] li a { padding-block: 1.35dvh }
-  [data-page="projects"] #index { margin-top: 0 }
   [data-static]:has(#poster[hidden]) #panel { inset-block: calc(var(--top) + 56px) var(--bottom); height: auto; max-height: none }
 }
-@media (max-width: 410px) {
+@media (max-width: 470px) {
   .local { font-size: 0; gap: 0 }
   .local time { font-size: .86rem; margin-left: 6px }
 }
+@media (max-width: 390px) {
+  nav #work-link svg { display: none }
+}
 @media (max-width: 365px) {
-  nav { gap: 4.5vw }
+  #angles { gap: .35rem; margin-bottom: .75rem }
+  #angles button { font-size: .83rem; padding-inline: .45rem }
   .local svg, nav svg:not(.small) { display: none }
   .hints { font-size: .75rem; gap: 14px }
   #intro .action { font-size: .85rem; gap: 6px; padding-inline: 14px }
   .tools button { width: 40px }
-  #frame [href="#machine-queue"] { display: none }
+  nav { gap: 3.2vw }
+  nav a { font-size: .85rem }
 }
 @media (max-height: 660px) and (orientation: portrait) {
   #intro { top: calc(var(--top) + 46px) }
   #intro h1 { font-size: 8dvh }
   #intro p { font-size: .84rem }
-  #frame { width: min(103vw, 55dvh); top: 54% }
-  .hints { bottom: 51px }
+  #frame { width: min(103vw, 51dvh); top: 56% }
+  .commission { min-height: 32px; font-size: .8rem }
+  .hints { bottom: 60px }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   :root { --edge: 3vw; --y: 6px; --side: 43vw }
   #intro { left: var(--left) }
   h1 { font-size: min(11vw, 19dvh) }
   #intro p { margin: .25em 0 .8em; font-size: .88rem }
+  #intro #browse.link, .commission { display: none }
+  nav .contact span { display: none }
   #frame { width: min(62vw, 94dvh) }
   .action { min-height: 42px; font-size: .9rem }
   .hints { font-size: .8rem; gap: 16px }
@@ -377,7 +367,7 @@ li a:hover svg { transform: translateX(4px) }
   header { font-size: .9rem }
   #panel { top: 54px; bottom: 12px }
   #panel h2 { font-size: 1.8rem }
-  #panel p, #panel .summary { font-size: 1rem }
+  #panel p { font-size: 1rem }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }

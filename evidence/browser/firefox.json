@@ -1,0 +1,22 @@
+{
+  "version": "162.0.1",
+  "screens": [
+    {
+      "width": 1366,
+      "height": 768,
+      "mode": "matrix3d",
+      "back": "#room"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "matrix3d",
+      "back": "#desk"
+    }
+  ],
+  "selection": [
+    "FihSpot",
+    "Lampkey"
+  ],
+  "errors": []
+}

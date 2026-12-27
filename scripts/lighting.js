@@ -1,11 +1,20 @@
 import * as THREE from 'three';
 
+// The mouse on its pad: world x and z, then the direction of its nose.
+// peripherals.js moves it.
+export const mouseContact = { value: new THREE.Vector4(-.65, -1.18, -.276, -.961) };
+
 // Broad occlusion under the furniture, in addition to the key's shadow map.
 // World space keeps the contacts fixed when the camera or the cutaway changes.
 const contact = `
   varying vec3 roomPosition;
+  uniform vec4 mouse;
   float shade(vec2 p, vec2 extent, float blur) {
     return 1.0 - smoothstep(0.0, blur, length(max(abs(p) - extent, 0.0)));
+  }
+  vec2 fromMouse(vec2 p) {
+    p -= mouse.xy;
+    return vec2(p.x * mouse.w - p.y * mouse.z, dot(p, mouse.zw));
   }
   float contact(vec3 p) {
     float ao = 1.0;
@@ -42,7 +51,9 @@ const contact = `
       ao *= 1.0 - .84 * shade(p.xz - vec2(1.76, .97), vec2(.105, .26), .065);
       ao *= 1.0 - .62 * shade(p.xz - vec2(1.57, 1.03), vec2(.102, .16), .045);
       ao *= 1.0 - .87 * shade(p.xz - vec2(-1.16, -1.105), vec2(.141, .054), .034);
-      ao *= 1.0 - .7 * shade(p.xz - vec2(-.65, -1.18), vec2(.022, .046), .029);
+      ao *= 1.0 - .7 * shade(fromMouse(p.xz), vec2(.022, .046), .029);
+      // The key's shadow of the mouse, which the baked shadow map can't follow.
+      ao *= 1.0 - .36 * shade(fromMouse(p.xz + vec2(.0128, .01)), vec2(.024, .052), .022);
     }
     return max(.13, ao);
   }
@@ -50,6 +61,7 @@ const contact = `
 
 function ground(material) {
   material.onBeforeCompile = shader => {
+    shader.uniforms.mouse = mouseContact;
     shader.vertexShader = 'varying vec3 roomPosition;\n' + shader.vertexShader.replace(
       '#include <project_vertex>',
       '#include <project_vertex>\nroomPosition = (modelMatrix * vec4(transformed, 1.)).xyz;'
@@ -135,6 +147,17 @@ export function lightRoom(scene, model, renderer) {
       m.roughness = .28;
     }
     if (m.name === 'M_KeyCaps') m.color.multiplyScalar(.52);
+    // Soften the point-source reflection over the print in the top-down shot.
+    if (m.name === 'M_PadYume') m.roughness = .33;
+    // At grazing angles a fin's side can be narrower than a single MSAA
+    // sample. Its extrapolated depth can cut lines across the fan in front.
+    if (m.name === 'M_GpuFins') {
+      m.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
+          `#include <normal_fragment_begin>
+           if (abs(dot(normal, normalize(vViewPosition))) < .125) discard;`);
+      };
+    }
     if (/Screen|FanSL|KeyGlow|KeyCaps|KeyLiner|GlowRGB|GpuEdge/.test(m.name)) {
       m.toneMapped = false;
       m.emissiveIntensity *= /Screen/.test(m.name) ? .78 : 1.22;
@@ -153,7 +176,11 @@ export function lightRoom(scene, model, renderer) {
   const globe = practical(-1.67, 1.43, -1.11, 0xff854e, .79, 1.85, 1.36);
   const bedside = practical(-1.8, 1.27, 1.18, 0xffb069, .39, 1.6, 1.1);
   bedside.children[0].position.y = .092;
-  practical(-1.06, 1.08, -1.14, 0x88aaff, .19, 1.21);
+  // Two low-intensity pools of reflected OLED light. Keep the surrounding
+  // materials in the ACES pass, and the displays themselves in sRGB.
+  practical(-1.46, 1.02, -1.18, 0xffc5b7, .105, .78);
+  const screen = practical(-.91, 1.01, -1.25, 0xa2bdff, .18, 1.12);
+  const colours = [0x9baeff, 0xffc690, 0x80eaff, 0x84e7bf, 0xc499ff, 0xfeb49a];
   practical(-.14, .87, -1.28, 0x985aff, .18, .94);
   practical(1.65, 1.07, 1.49, 0xffbf78, .35, 1.18, .84);
 
@@ -178,7 +205,8 @@ export function lightRoom(scene, model, renderer) {
   scene.add(shadow);
   // Keep the shader light count fixed across cutaways.
   const brightness = globe.intensity;
-  return north => {
+  return (north, project) => {
+    screen.color.setHex(colours[project] ?? colours[0]);
     globe.intensity = north ? brightness : 0;
     globe.children[0].visible = north;
   };

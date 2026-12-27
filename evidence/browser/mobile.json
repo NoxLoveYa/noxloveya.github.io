@@ -1,0 +1,93 @@
+{
+  "chromium": "159.0.8154.6",
+  "axe": {
+    "phone": [],
+    "index": [],
+    "project": []
+  },
+  "index": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "lampkey": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "animatedPanX": [
+    443,
+    443,
+    443,
+    443,
+    443,
+    443,
+    443,
+    441,
+    396,
+    312,
+    187,
+    74,
+    30,
+    16
+  ],
+  "minecraft-weapons": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "esp32-procon-bridge": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "fihspot": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "fluid-fabric": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "machine-queue": [
+    16,
+    95,
+    374,
+    726
+  ],
+  "320x568": [
+    36,
+    57,
+    284,
+    495
+  ],
+  "844x390": [
+    141,
+    57,
+    703,
+    367
+  ],
+  "768x1024": [
+    135,
+    59,
+    633,
+    935
+  ],
+  "1280x720": [
+    678,
+    140,
+    1199,
+    435
+  ],
+  "cardGestures": "two-finger zoom, Fans reset, single-finger rotation",
+  "smallPhoneScroll": "About credits, last project, Next, scroll reset",
+  "errors": []
+}

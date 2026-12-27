@@ -4,11 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#161211">
-    <title>Nox — Developer in France</title>
-    <meta name="description" content="Explore Nox’s room and the projects built at this desk, from graphics software to native developer tools.">
+    <title>Ewan — Game, full-stack &amp; hardware developer</title>
+    <meta name="description" content="I’m Ewan, a developer at Rivrs Studio in France. Explore my games, full-stack projects and hardware work, or email me about a job or commission.">
     <link rel="icon" href="./assets/heart.svg">
     <link rel="preload" href="./vendor/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/displays.css">
     <script type="importmap">
       { "imports": { "three": "./vendor/three/three.module.min.js" } }
     </script>
@@ -34,6 +35,8 @@
       </symbol>
       <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
       <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
     </svg>
 
     <main>
@@ -47,62 +50,96 @@
         </div>
         <a id="back" class="link" href="#room" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Room</span></a>
         <nav aria-label="Portfolio">
-          <a class="link" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>Projects</a>
+          <a class="link" id="work-link" href="#read"><svg aria-hidden="true"><use href="#grid"/></svg><span>Projects</span></a>
           <a class="link" href="#about">About</a>
           <a class="link" href="https://github.com/NoxLoveYa">GitHub<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="link contact" href="mailto:ewan.rondeau@gmail.com" aria-label="Email Ewan about a job or commission"><svg aria-hidden="true"><use href="#mail"/></svg><span>Email me</span></a>
         </nav>
       </header>
 
-      <div id="viewer" role="group" aria-label="Nox’s room">
+      <div id="viewer" role="group" aria-label="Ewan’s room">
         <div id="frame">
-          <img id="poster" alt="A cutaway of Nox’s room, with a pair of monitors and an RGB keyboard under wooden shelves, a green bed and a second desk." src="./assets/room.webp" fetchpriority="high">
-          <span id="status" role="status"></span>
+          <img id="poster" alt="A cutaway of Ewan’s room, with a pair of monitors and an RGB keyboard under wooden shelves, a green bed and a second desk." src="./assets/room.webp" fetchpriority="high">
+          <span id="status" role="status"><span></span><span aria-hidden="true"></span></span>
         </div>
         <canvas id="scene" hidden tabindex="0" aria-label="Explore the room" aria-describedby="instructions"></canvas>
-        <span class="sr" id="instructions">Use the arrow keys to rotate, plus and minus to zoom, and Home to recenter. Tab to visit objects or browse all projects in Projects.</span>
+        <span class="sr" id="instructions">Use the arrow keys to rotate, plus and minus to zoom, and Home to recenter. Tab to visit objects.</span>
         <div id="points"></div>
         <span id="tooltip" aria-hidden="true" hidden></span>
       </div>
 
       <section id="intro">
-        <h1>Nox<img src="./assets/heart.svg" alt="" width="44" height="36"></h1>
-        <p>Developer at Rivrs Studio.<br>Code, graphics &amp; native tools.</p>
-        <a id="desk" class="action" href="#desk"><svg aria-hidden="true"><use href="#monitor"/></svg>Explore desk</a>
-        <a id="browse" class="action" href="#projects" hidden><svg aria-hidden="true"><use href="#grid"/></svg>Browse projects</a>
+        <h1>Ewan<img src="./assets/heart.svg" alt="" width="44" height="36"></h1>
+        <p>Developer at Rivrs Studio.<br>Games, full-stack &amp; hardware.</p>
+        <div class="launch">
+          <a id="desk" class="action" href="#desk"><svg aria-hidden="true"><use href="#monitor"/></svg>Sit at my desk</a>
+          <a id="browse" class="link" href="#read">Project list<svg class="small" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <a class="commission link" href="mailto:ewan.rondeau@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Jobs &amp; commissions</a>
       </section>
 
-      <div id="panel" hidden>
-        <section id="index" hidden>
-          <h2 tabindex="-1">Projects</h2>
+      <div id="displays" hidden>
+        <section class="screen" id="library" aria-label="Project browser">
+          <h2 tabindex="-1"><img src="./assets/heart.svg" alt="" width="24" height="20">Selected work</h2>
           <ol></ol>
         </section>
+        <article class="screen" id="work" aria-labelledby="project-title">
+          <div class="copy">
+            <div class="cover">
+              <img alt="" id="art">
+              <h2 id="project-title" tabindex="-1"></h2>
+              <p id="stack"></p>
+            </div>
+            <p class="summary"></p>
+            <p class="detail"></p>
+            <div class="links">
+              <a id="repo" class="action" target="_blank" rel="noopener">Source code<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+              <a id="demo" class="link" target="_blank" rel="noopener">Try it<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+              <a id="next" class="link">Next<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <span id="announcement" class="sr" aria-live="polite"></span>
+      </div>
+
+      <div id="panel" hidden>
         <section id="about" hidden>
-          <h2 tabindex="-1">About Nox</h2>
+          <h2 tabindex="-1">About Ewan</h2>
           <p></p>
-          <a class="action" href="https://github.com/NoxLoveYa">NoxLoveYa on GitHub<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+          <h3>Jobs &amp; commissions</h3>
+          <p>Tell me what you’re building, where you need help and when you’d like to start.</p>
+          <a class="link contact" href="mailto:ewan.rondeau@gmail.com">ewan.rondeau@gmail.com<svg class="small" aria-hidden="true"><use href="#out"/></svg></a><br>
+          <a class="link" href="https://github.com/NoxLoveYa">NoxLoveYa on GitHub<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
           <small id="pad-credit">
             Mouse pad: <a href="https://wallhack.com/pages/campaigns/star-yume">WALLHACK SP-005 Star Yume</a><br>
             Illustration by <a href="https://oo6-oroku.tumblr.com/">oo6</a>
           </small>
         </section>
-        <article id="project" hidden>
-          <div class="category"></div>
+        <section id="hardware" hidden>
           <h2 tabindex="-1"></h2>
-          <p class="summary"></p>
-          <p class="detail"></p>
-          <div class="links">
-            <a id="repo" class="action">Repository<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
-            <a id="demo" class="link">Live demo<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+          <p></p>
+          <div id="angles" role="group" aria-label="Graphics card views" hidden>
+            <button type="button" data-angle="fans">Fans</button>
+            <button type="button" data-angle="edge">Top edge</button>
+            <button type="button" data-angle="back">Backplate</button>
+            <button type="button" data-angle="ports">Ports</button>
           </div>
-          <a id="next" class="link"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </article>
+          <a class="action" href="#gpu" id="card-link">Inspect graphics card<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="action" href="#desk"><svg aria-hidden="true"><use href="#monitor"/></svg>Browse projects</a>
+          <a class="link" id="inspect"></a>
+        </section>
       </div>
 
       <footer hidden>
         <div class="hints">
           <span><svg aria-hidden="true"><use href="#drag"/></svg>Drag to rotate</span>
           <span><svg aria-hidden="true"><use href="#wheel"/></svg><span id="zoom-hint">Scroll to zoom</span></span>
-          <span><i></i><span id="click-hint">Click an object for a project</span></span>
+          <span><i></i><span id="click-hint">Explore the room</span></span>
+        </div>
+        <div id="desk-tools" hidden>
+          <span class="shortcut">↑ ↓ &nbsp; Change project</span>
+          <a class="link" href="#keys"><svg aria-hidden="true"><use href="#keys"/></svg>Keyboard &amp; mouse</a>
+          <a class="link" href="#pc">PC build<svg class="small" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="tools" role="group" aria-label="Camera">
           <button type="button" data-control="out" title="Zoom out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
@@ -111,7 +148,7 @@
         </div>
       </footer>
       <noscript>
-        <style>nav a[href^="#"], #desk, .local { display:none } header { justify-content: flex-end }</style>
+        <style>nav a[href^="#"], .launch, .local { display:none } header { justify-content: flex-end }</style>
         <a class="action" href="https://github.com/NoxLoveYa?tab=repositories">Browse GitHub projects</a>
       </noscript>
     </main>
