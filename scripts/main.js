@@ -70,6 +70,8 @@ function navigate() {
   $('#index').hidden = page !== 'projects';
   $('#about').hidden = page !== 'about';
   $('#project').hidden = !project;
+  const creditHost = project?.id === 'native-ui-kit' ? $('#project') : $('#about');
+  creditHost.append($('#pad-credit'));
   if (project) {
     showProject(project);
     lastProject = project.id;

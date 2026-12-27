@@ -226,6 +226,23 @@ h2 { font-size: clamp(2.1rem, 3.35vw, 4.5rem); line-height: 1.06; letter-spacing
 #next { color: var(--muted); margin: 1.5em 0 0; font-size: .94rem }
 #next:hover { color: var(--peach) }
 #next svg { width: 16px }
+#pad-credit {
+  display: block;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ffe3c925;
+  font-size: .925rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+#pad-credit a {
+  color: var(--paper);
+  text-decoration: underline var(--peach);
+  text-underline-offset: .2em;
+}
+#pad-credit a:hover, #pad-credit a:focus-visible { color: var(--peach) }
+#project:has(#pad-credit) .links { display: inline-flex; vertical-align: middle; padding: 0 1.25rem 0 0 }
+#project:has(#pad-credit) #next { vertical-align: middle; margin-top: 0 }
 ol { list-style: none; padding: 0; margin: 1rem 0 0 }
 li a {
   display: grid;
@@ -313,6 +330,7 @@ li a:hover svg { transform: translateX(4px) }
   #panel h2 { font-size: 2rem }
   #panel .summary, #panel p { margin-block: .68em }
   #next { margin-top: .65em }
+  #pad-credit { margin-top: 1rem; padding-top: .625rem }
   .category { margin-bottom: 6px }
   .links { padding-top: 4px }
   [data-page="project"] #panel { height: var(--sheet) }
